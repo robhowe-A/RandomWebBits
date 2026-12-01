@@ -15,13 +15,25 @@ internal sealed class PageTrafficLogging
     
     public PageTrafficLogging(PageModel thisPage, ILogger<PageModel> pageLogger, Record pageRecord, HttpContext context)
     {
+        if(context  == null) throw new ArgumentNullException("context");
+
         // Record IP address in log file format
         _logger = pageLogger;
         _record = pageRecord;
         _pageContext = context;
+        string cfIp = _pageContext?.Request.Headers["CF-Connecting-IP"].ToString() ?? string.Empty;
+
+        if (!string.IsNullOrWhiteSpace(cfIp) && IPAddress.TryParse(cfIp.Trim(), out var parsedIp))
+        {
+            _ip = parsedIp;
+        }
+        else
+            _ip = _pageContext?.Connection.RemoteIpAddress ?? IPAddress.Parse("169.254.0.1");
+
+        Console.WriteLine($"Page Traffic report:");
+        Console.WriteLine($"RemoteIP:remotePort {_pageContext?.Connection.RemoteIpAddress}:{_pageContext?.Connection.RemotePort}");
+        Console.WriteLine($"LocalIP:localPort: {_pageContext?.Connection.LocalIpAddress}:{_pageContext?.Connection.LocalPort}");
         
-        _ip = _pageContext.Connection.RemoteIpAddress ?? IPAddress.Parse("169.254.0.1");
-                
         LogFile.Create logFile;
         string ipAddrHsh;
 

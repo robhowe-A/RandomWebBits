@@ -18,7 +18,7 @@ namespace RWBDotnetTypeScript.Pages.Pages
 
         public void OnGet()
         {
-            //_ = new PageTrafficLogging(this, _logger, _record, HttpContext);
+            //_ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
         }
     };
 }

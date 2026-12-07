@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Guides
     internal sealed class pwaiconModel : PageModel
     {
         private readonly ILogger<pwaiconModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public pwaiconModel(ILogger<pwaiconModel> logger, Record record)
+        public pwaiconModel(ILogger<pwaiconModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Guides
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

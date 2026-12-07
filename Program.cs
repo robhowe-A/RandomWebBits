@@ -44,7 +44,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
     app.UseHostFiltering();
 }
-app.AwaitDatabaseContext();
+app.StartDatabaseRecordingThread();
 
 // HTTPS redirect
 app.UseHttpsRedirection();

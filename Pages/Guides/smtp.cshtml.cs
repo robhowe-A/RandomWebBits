@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Guides
     internal sealed class smtpModel : PageModel
     {
         private readonly ILogger<smtpModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public smtpModel(ILogger<smtpModel> logger, Record record)
+        public smtpModel(ILogger<smtpModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Guides
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

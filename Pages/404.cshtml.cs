@@ -8,9 +8,9 @@ namespace RWBDotnetTypeScript.Pages.Pages
     internal sealed class _404Model : PageModel
     {
         private readonly ILogger<_404Model> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public _404Model(ILogger<_404Model> logger, Record record)
+        public _404Model(ILogger<_404Model> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -18,7 +18,7 @@ namespace RWBDotnetTypeScript.Pages.Pages
 
         public void OnGet()
         {
-            //_ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            //_ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

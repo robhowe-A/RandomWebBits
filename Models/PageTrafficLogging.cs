@@ -6,14 +6,15 @@ using TrafficRecord.Data;
 
 namespace RWBDotnetTypeScript.Models;
 
+[Obsolete("Moved to submodule")]
 internal sealed class PageTrafficLogging
 {
     private ILogger<PageModel> _logger;
-    private Record _record; 
+    private TrafficRecordQueue _record; 
     private HttpContext _pageContext;
     private IPAddress _ip;
     
-    public PageTrafficLogging(PageModel thisPage, ILogger<PageModel> pageLogger, Record pageRecord, HttpContext context)
+    public PageTrafficLogging(PageModel thisPage, ILogger<PageModel> pageLogger, TrafficRecordQueue pageRecord, HttpContext context)
     {
         if(context  == null) throw new ArgumentNullException("context");
 

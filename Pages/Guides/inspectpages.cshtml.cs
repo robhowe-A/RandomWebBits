@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Guides
     internal sealed class inspectpagesModel : PageModel
     {
         private readonly ILogger<inspectpagesModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public inspectpagesModel(ILogger<inspectpagesModel> logger, Record record)
+        public inspectpagesModel(ILogger<inspectpagesModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Guides
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

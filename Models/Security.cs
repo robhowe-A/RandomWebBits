@@ -6,6 +6,7 @@ using TrafficRecord.Data;
 
 namespace RWBDotnetTypeScript.Models
 {
+    [Obsolete("Moved to submodule")]
     internal static class Security
     {
 
@@ -30,7 +31,7 @@ namespace RWBDotnetTypeScript.Models
         {
             return Security.SetLogFile();
         }
-        public static bool RecordPageContext(PageModel page, HttpContext context, Record _record, string ipAddrHsh)
+        public static bool RecordPageContext(PageModel page, HttpContext context, TrafficRecordQueue _record, string ipAddrHsh)
         {
             return _record.RecordContextIpHash(
                             page.Request.Path.HasValue ? page.Request.Path.Value : page.PageContext.HttpContext.Request.Path.Value

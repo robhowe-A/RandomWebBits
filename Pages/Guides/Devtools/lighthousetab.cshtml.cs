@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Guides.Devtools
     internal sealed class lighthousetabModel : PageModel
     {
         private readonly ILogger<lighthousetabModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public lighthousetabModel(ILogger<lighthousetabModel> logger, Record record)
+        public lighthousetabModel(ILogger<lighthousetabModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Guides.Devtools
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

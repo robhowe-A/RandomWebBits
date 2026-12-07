@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Guides.Devtools
     internal sealed class sourcestabModel : PageModel
     {
         private readonly ILogger<sourcestabModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public sourcestabModel(ILogger<sourcestabModel> logger, Record record)
+        public sourcestabModel(ILogger<sourcestabModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Guides.Devtools
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }

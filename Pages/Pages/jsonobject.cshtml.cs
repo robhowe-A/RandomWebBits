@@ -9,9 +9,9 @@ namespace RWBDotnetTypeScript.Pages.Pages
     internal sealed class jsonobjectModel : PageModel
     {
         private readonly ILogger<jsonobjectModel> _logger;
-        private readonly Record _record;
+        private readonly TrafficRecordQueue _record;
 
-        public jsonobjectModel(ILogger<jsonobjectModel> logger, Record record)
+        public jsonobjectModel(ILogger<jsonobjectModel> logger, TrafficRecordQueue record)
         {
             _logger = logger;
             _record = record;
@@ -19,7 +19,7 @@ namespace RWBDotnetTypeScript.Pages.Pages
 
         public void OnGet()
         {
-            _ = new TrafficRecord.Domain.Models.PageTrafficLogging(this, _logger, _record, HttpContext);
+            _ = new TrafficRecord.Domain.Models.PageTrafficRecorder(this, _logger, _record, HttpContext);
         }
     };
 }
